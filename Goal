@@ -4,8 +4,5 @@
 
 
 
-hasHandWon
-  Tracks the totals of both hands and checks if the hand of both the dealer and the player and checks to see which has the hand that is closer to or over 21.
-nextRound
-  Tracks the number of rounds, and when the player wins or loses the round, the counter goes up.
+
  
