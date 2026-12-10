@@ -151,7 +151,7 @@ function love.mousereleased()
         elseif isMouseInButton(buttonStand) then
             increment = 150
             roundOver = true
-
+        -- Adds a total of 300 points or deducts 300 points when the button is pressed, depending on who wins.
         elseif isMouseInButton(buttonDoubleDown) then
             increment = increment + 300
             roundOver = true
@@ -200,7 +200,7 @@ function love.mousereleased()
     end
 end
     -- This love.draw function allows for proper orentation of the cards on the screen.
-    -- Also depending on the rank of the card this function will draw from the image folder that coresponds to that card.    
+    -- Also depending on the rank of the card this function will draw from the image folder that corresponds to that card.    
 function love.draw()
     local function drawCard(card, x, y)
         love.graphics.setColor(1, 1, 1)
