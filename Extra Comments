@@ -1,0 +1,11 @@
+ Black Jack
+ The Win conditions of the game are to get the hand that is closer to 21, and whoever has 21 or is closer wins 150 points; if you draw, neither player is awarded points. If you hit double down
+ you can either lose 300 points or gain them, but be careful because you can easily go negative.
+
+
+
+hasHandWon
+  Tracks the totals of both hands and checks if the hand of both the dealer and the player and checks to see which has the hand that is closer to or over 21.
+nextRound
+  Tracks the number of rounds, and when the player wins or loses the round, the counter goes up.
+ 
