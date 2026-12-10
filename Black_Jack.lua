@@ -22,7 +22,7 @@ function love.load()
     function takeCard(hand)
         table.insert(hand, table.remove(deck, love.math.random(#deck)))
     end
-            --tracks the total value of the cards for each player
+    --tracks the total value of the cards for each player
     function getTotal(hand)
         local total = 0
         local hasAce = false
@@ -45,22 +45,26 @@ function love.load()
 
         return total
     end
--- Adds points to the player or dealer total if they win
+    -- Adds points to the player or dealer total if they win
     function addPoints(points)
         return points + increment
 
     end    
--- Subtracts points of the dealer or player if they lose
+    -- Subtracts points of the dealer or player if they lose
     function subPoints(points)
         return points - increment
         
     end    
-
+    --  Tracks the number of rounds, and when the player wins or loses the round, the counter goes up
     function nextRound(round)
         return round + 1
         
     end
-    
+    -- Bet amount of points that player wants to lose/gain
+    function Bet()
+        
+    end
+
     local buttonY = 230
     local buttonHeight = 25
     local textOffsetY = 6
@@ -151,7 +155,7 @@ function love.mousereleased()
         elseif isMouseInButton(buttonStand) then
             increment = 150
             roundOver = true
-        -- Adds a total of 300 points or deducts 300 points when the button is pressed, depending on who wins.
+
         elseif isMouseInButton(buttonDoubleDown) then
             increment = increment + 300
             roundOver = true
@@ -162,7 +166,7 @@ function love.mousereleased()
             while getTotal(dealerHand) < 17 do
                 takeCard(dealerHand)
             end
-                
+
             if getTotal(playerHand) > 21 then
                 playerPoints = subPoints(playerPoints)
                 dealerPoints = addPoints(dealerPoints)
@@ -200,7 +204,7 @@ function love.mousereleased()
     end
 end
     -- This love.draw function allows for proper orentation of the cards on the screen.
-    -- Also depending on the rank of the card this function will draw from the image folder that corresponds to that card.    
+    -- Also depending on the rank of the card this function will draw from the image folder that coresponds to that card.    
 function love.draw()
     local function drawCard(card, x, y)
         love.graphics.setColor(1, 1, 1)
@@ -361,6 +365,7 @@ function love.draw()
     love.graphics.setColor(0, 0, 0)
 
     if roundOver then
+        --Tracks the totals of both hands and checks if the hand of both the dealer and the player and checks to see which has the hand that is closer to or over 21.
         local function hasHandWon(thisHand, otherHand)
             return getTotal(thisHand) <= 21
             and (
