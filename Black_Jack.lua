@@ -60,11 +60,7 @@ function love.load()
         return round + 1
         
     end
-    -- Bet amount of points that player wants to lose/gain
-    function Bet()
-        
-    end
-
+    
     local buttonY = 230
     local buttonHeight = 25
     local textOffsetY = 6
