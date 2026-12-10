@@ -22,7 +22,7 @@ function love.load()
     function takeCard(hand)
         table.insert(hand, table.remove(deck, love.math.random(#deck)))
     end
-
+            --tracks the total value of the cards for each player
     function getTotal(hand)
         local total = 0
         local hasAce = false
@@ -162,7 +162,7 @@ function love.mousereleased()
             while getTotal(dealerHand) < 17 do
                 takeCard(dealerHand)
             end
-
+                
             if getTotal(playerHand) > 21 then
                 playerPoints = subPoints(playerPoints)
                 dealerPoints = addPoints(dealerPoints)
