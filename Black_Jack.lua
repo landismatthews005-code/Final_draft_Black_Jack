@@ -45,12 +45,12 @@ function love.load()
 
         return total
     end
-
+-- Adds points to the player or dealer total if they win
     function addPoints(points)
         return points + increment
 
     end    
-
+-- Subtracts points of the dealer or player if they lose
     function subPoints(points)
         return points - increment
         
